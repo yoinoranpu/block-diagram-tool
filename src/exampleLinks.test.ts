@@ -15,3 +15,12 @@ it('リンクは許可した例題IDだけを受け付ける', () => {
   for (const id of Object.keys(exampleTitles)) expect(exampleLink('?example=' + id)).toBe(id as ExampleId);
   for (const search of ['', '?example=__proto__', '?example=constructor', '?example=https://example.org']) expect(exampleLink(search)).toBeUndefined();
 });
+it('複数帰還の解説にある経路合成・単一帰還・展開結果が同じ入出力を表す', () => {
+  const original = solve(linkedDiagram('multi')).value;
+  expect(equal(parse('1+1/(s+2)'), parse('(s+3)/(s+2)'))).toBe(true);
+  for (const step of [
+    '(2/(s+1))/(1+(2/(s+1))*((s+3)/(s+2)))',
+    '2*(s+2)/((s+1)*(s+2)+2*(s+3))',
+    '(2*s+4)/(s^2+5*s+8)',
+  ]) expect(equal(original, parse(step))).toBe(true);
+});

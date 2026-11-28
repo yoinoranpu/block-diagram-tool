@@ -121,3 +121,21 @@ test("例題一覧から問題・答えを確認し、入力済みの計算画�
   await page.getByRole('button', { name: '全体の伝達関数を求める', exact: true }).click();
   await expect(page.locator('.result-status')).toBeVisible();
 });
+
+test("複数帰還の等価変換をJavaScriptなしで読める", async ({ browser }, info) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport });
+  const page = await context.newPage();
+  try {
+    await page.goto(base + 'examples.html#multi');
+    const card = page.locator('#multi');
+    await card.locator('summary').click();
+    await expect(card.getByRole('heading', { name: '① 同じ信号を戻す2本の経路をまとめる' })).toBeVisible();
+    await expect(card.getByRole('heading', { name: '② 1本の負帰還として置き換える' })).toBeVisible();
+    await expect(card.getByRole('heading', { name: '③ 係数を代入して分母を展開する' })).toBeVisible();
+    await expect(card.getByRole('img', { name: /^等価変換後/ })).toBeVisible();
+    await expect(card).toContainText('異なる場所へ戻るループには');
+    await expect(card.getByRole('link', { name: 'この例題を編集して計算する' })).toHaveAttribute('href', './?example=multi');
+    expect(await card.locator('math mfrac').count()).toBeGreaterThan(6);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  } finally { await context.close(); }
+});
