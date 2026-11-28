@@ -98,3 +98,13 @@
 - [GOV.UK Text input / Hint text](https://design-system.service.gov.uk/components/text-input/#hint-text)：ヒントは短い単純な文とし、長い説明を詰め込まない。入力欄向けの指針なので、サイト全体の文章を一律に削る根拠にはしない。
 
 上記は公式サイトへの取得が環境の通信制限で失敗したため、[Detailsの公式公開ソース](https://github.com/alphagov/govuk-design-system/blob/main/src/components/details/index.md)と[Text inputの公式公開ソース](https://github.com/alphagov/govuk-design-system/blob/main/src/components/text-input/index.md)を読んで確認。NN/gの記事は取得できず、今回読んだ根拠には含めない。
+
+## 継続改善と新機能の採用判断（2026-11-29）
+
+- 新機能より先に、既存機能の整理・統合・操作改善で目的を達成できないか検討する。
+- 情報は常時表示（必須操作）、文脈表示（選択・編集中など必要な場面）、任意表示（補足・ガイド）の3層に分類する。常時表示を増やす場合は既存表示の整理も検討し、必須操作を隠さない。
+- 採用前に、学生への具体的価値、主要3経路との関係、初見の分かりやすさ、作業領域、既存機能・互換性、端末別操作、検証可能性、保守負担を確認する。検索向け解説は原則として静的ページに置く。
+- 採用：価値と根拠が明確で、既存設計を守り検証できるもの。保留：根拠・配置・検証・費用対効果が未確定のもの。却下：重複、主要操作の悪化、不要な常時表示、互換性破壊など、利益より負担が大きいもの。
+- 外部AIの調査報告は提案として扱い、既存実装との重複や根拠を確認する。採用・保留・却下の理由をIssue等に記録し、承認された範囲だけ実装する。
+
+参考：[調査レポート #10](https://github.com/yoinoranpu/block-diagram-tool/issues/10)。
