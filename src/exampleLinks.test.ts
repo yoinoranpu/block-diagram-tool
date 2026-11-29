@@ -24,3 +24,11 @@ it('複数帰還の解説にある経路合成・単一帰還・展開結果が�
     '(2*s+4)/(s^2+5*s+8)',
   ]) expect(equal(original, parse(step))).toBe(true);
 });
+it.each([
+  ['series', ['(1/(s+3))*(2/(s+1))', '2/((s+1)*(s+3))']],
+  ['parallel', ['2/(s+1)+1/(s+3)', '(2*(s+3)+(s+1))/((s+1)*(s+3))']],
+  ['negative', ['(2/(s+3))/(1+(2/(s+3))*1)', '2/(s+3+2)']],
+] as const)('独立例題%sの途中式が元の線図と等価', (id, steps) => {
+  const original = solve(linkedDiagram(id)).value;
+  for (const step of steps) expect(equal(original, parse(step))).toBe(true);
+});

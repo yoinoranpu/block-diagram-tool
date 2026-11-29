@@ -54,7 +54,7 @@ test("公開URLと同じ階層で計算・案内ページ・サイトマップ�
     if (doc.querySelector("parsererror")) throw new Error("サイトマップのXMLが不正です");
     return [...doc.querySelectorAll("loc")].map((n) => n.textContent!);
   }, await sitemap.text());
-  expect(links).toEqual([publicUrl, ...["guide.html", "privacy.html", "feedback.html", "parallel.html", "state-space.html", "examples.html"].map((path) => publicUrl + path)]);
+  expect(links).toEqual([publicUrl, ...["guide.html", "privacy.html", "feedback.html", "parallel.html", "state-space.html", "examples.html", "example-series.html", "example-parallel.html", "example-feedback.html"].map((path) => publicUrl + path)]);
   for (const link of links) {
     expect(link.startsWith(publicUrl)).toBe(true);
     const response = await request.get(base + link.slice(publicUrl.length));
@@ -139,3 +139,37 @@ test("複数帰還の等価変換をJavaScriptなしで読める", async ({ brow
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   } finally { await context.close(); }
 });
+
+for (const [file, id, title] of [
+  ['example-series.html', 'series', '直列結合'],
+  ['example-parallel.html', 'parallel', '並列結合'],
+  ['example-feedback.html', 'negative', 'フィードバック結合'],
+] as const) {
+  test(`${title}の独立例題を静的に読み、同じ問題をツールで計算できる`, async ({ browser, page }, info) => {
+    const context = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport });
+    const staticPage = await context.newPage();
+    try {
+      for (const entry of ['guide.html', 'examples.html']) {
+        await staticPage.goto(base + entry);
+        await staticPage.getByRole('navigation', { name: '図から伝達関数を求める例題', exact: true }).locator(`a[href="./${file}"]`).click();
+        await expect(staticPage).toHaveTitle(new RegExp(title));
+        await expect(staticPage.locator('link[rel="canonical"]')).toHaveAttribute('href', publicUrl + file);
+        await expect(staticPage.locator('meta[name="description"]')).toHaveAttribute('content', /途中式/);
+        for (const name of ['問題', '計算過程', '答え', 'ツールで試す']) {
+          await expect(staticPage.getByRole('heading', { name, exact: true })).toBeVisible();
+        }
+        await expect(staticPage.getByRole('img')).toBeVisible();
+        await expect(staticPage.locator('.lesson-steps > li')).toHaveCount(3);
+        expect(await staticPage.locator('main math mfrac').count()).toBeGreaterThan(2);
+        await expect(staticPage.getByRole('link', { name: 'この例題をツールで開く' })).toHaveAttribute('href', './?example=' + id);
+        await expect(staticPage.getByRole('navigation', { name: '関連例題', exact: true }).getByRole('link')).toHaveCount(5);
+        expect(await staticPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      }
+    } finally { await context.close(); }
+    await page.goto(base + file);
+    await page.getByRole('link', { name: 'この例題をツールで開く' }).click();
+    await expect(page.getByRole('complementary', { name: '例題の作業画面' })).toContainText(title === 'フィードバック結合' ? '負帰還' : title);
+    await page.getByRole('button', { name: '全体の伝達関数を求める', exact: true }).click();
+    await expect(page.locator('.result-status')).toBeVisible();
+  });
+}
