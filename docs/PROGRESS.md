@@ -19,7 +19,7 @@
 
 ## 次にやること
 
-- [x] Issue #11 の残り3件（交差ループ、式→図、授業形式）を実装・検証。初期セット6件の実装が完了。結果は [実装記録](issue11-remaining-pages.md) を参照（公開の確認はCodexの完了報告）。
+- [ ] Issue #11 の残り3件（交差ループ、式→図、電験・授業形式）を実装する（Codex に依頼済み）
 - [ ] Issue #12 の改善案3件の採否を決める
 - [ ] 例題ページ公開後の Search Console 数字の変化を週次で確認する
 - [ ] 継続調査の定期実行（頻度）を承認するかどうか決める
@@ -30,11 +30,6 @@
 - 広告導入の可否と時期
 - 設計原則（Issue #10）を `DESIGN.md` へ取り込むかどうか
 
+## 更新履歴
 
-## 2026-12-01 Codexの実装結果
-
-- 新規：`example-cross-loops.html`、`example-expression-to-diagram.html`、`example-worked-design.html`。
-- 既存3例題・ツール本体は変更なし。guide／examplesとsitemapに追加。教材JSONの読込は既存機能を利用。
-- npm test 160件成功、build成功、全E2E 105件成功・対象外1件スキップ。最終の数式改行後に関連E2E 6件も成功。
-- Issue #12は参考確認のみで、トップ改修・リンク全体統一・共有URLは今回未実装。
-- 実機Safari／Edge、支援技術、実ユーザー理解度、Googleへの検索反映は未確認。
+- 2026-12-01: GitHub 共有の型（AGENTS / DECISIONS / PROGRESS）を適用
