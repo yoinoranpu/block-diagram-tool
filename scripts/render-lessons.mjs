@@ -3,6 +3,12 @@ import katex from 'katex';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 const folder = new URL('../content/lessons/', import.meta.url);
 for (const name of await readdir(folder)) {
+  if (name.endsWith('.json')) {
+    const source = await readFile(new URL(name, folder), 'utf8');
+    JSON.parse(source); // Keep downloadable lesson data in the same source/output pipeline.
+    await writeFile(new URL(`../public/${name}`, import.meta.url), source);
+    continue;
+  }
   if (!name.endsWith('.html')) continue;
   const source = await readFile(new URL(name, folder), 'utf8');
   const html = source.replace(/<!-- math( display)? -->([\s\S]*?)<!-- \/math -->/g, (_, display, tex) => {

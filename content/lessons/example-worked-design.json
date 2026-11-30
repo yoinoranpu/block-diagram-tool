@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "diagram": {
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "input",
+        "x": 40,
+        "y": 100,
+        "label": "U",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "q",
+        "kind": "sum",
+        "x": 170,
+        "y": 100,
+        "label": "E",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "k",
+        "kind": "block",
+        "x": 290,
+        "y": 100,
+        "label": "K",
+        "num": "6",
+        "den": "1"
+      },
+      {
+        "id": "g",
+        "kind": "block",
+        "x": 480,
+        "y": 100,
+        "label": "P",
+        "num": "1",
+        "den": "s+2"
+      },
+      {
+        "id": "p",
+        "kind": "branch",
+        "x": 680,
+        "y": 100,
+        "label": "Y",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "y",
+        "kind": "output",
+        "x": 800,
+        "y": 100,
+        "label": "Y",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "h",
+        "kind": "block",
+        "x": 480,
+        "y": 320,
+        "label": "H",
+        "num": "1",
+        "den": "1",
+        "reversed": true
+      }
+    ],
+    "edges": [
+      {
+        "id": "0",
+        "from": "u",
+        "to": "q",
+        "sign": 1
+      },
+      {
+        "id": "1",
+        "from": "q",
+        "to": "k",
+        "sign": 1
+      },
+      {
+        "id": "2",
+        "from": "k",
+        "to": "g",
+        "sign": 1
+      },
+      {
+        "id": "3",
+        "from": "g",
+        "to": "p",
+        "sign": 1
+      },
+      {
+        "id": "4",
+        "from": "p",
+        "to": "y",
+        "sign": 1
+      },
+      {
+        "id": "5",
+        "from": "p",
+        "to": "h",
+        "sign": 1
+      },
+      {
+        "id": "6",
+        "from": "h",
+        "to": "q",
+        "sign": -1
+      }
+    ]
+  },
+  "numerator": "6",
+  "denominator": "s+8"
+}

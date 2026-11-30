@@ -54,7 +54,7 @@ test("公開URLと同じ階層で計算・案内ページ・サイトマップ�
     if (doc.querySelector("parsererror")) throw new Error("サイトマップのXMLが不正です");
     return [...doc.querySelectorAll("loc")].map((n) => n.textContent!);
   }, await sitemap.text());
-  expect(links).toEqual([publicUrl, ...["guide.html", "privacy.html", "feedback.html", "parallel.html", "state-space.html", "examples.html", "example-series.html", "example-parallel.html", "example-feedback.html"].map((path) => publicUrl + path)]);
+  expect(links).toEqual([publicUrl, ...["guide.html", "privacy.html", "feedback.html", "parallel.html", "state-space.html", "examples.html", "example-series.html", "example-parallel.html", "example-feedback.html", "example-cross-loops.html", "example-expression-to-diagram.html", "example-worked-design.html"].map((path) => publicUrl + path)]);
   for (const link of links) {
     expect(link.startsWith(publicUrl)).toBe(true);
     const response = await request.get(base + link.slice(publicUrl.length));

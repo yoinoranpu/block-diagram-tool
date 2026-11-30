@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "diagram": {
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "input",
+        "x": 40,
+        "y": 100,
+        "label": "U",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "p",
+        "kind": "branch",
+        "x": 180,
+        "y": 100,
+        "label": "分岐",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "g1",
+        "kind": "block",
+        "x": 340,
+        "y": 100,
+        "label": "G₁",
+        "num": "1",
+        "den": "s+1"
+      },
+      {
+        "id": "g2",
+        "kind": "block",
+        "x": 340,
+        "y": 300,
+        "label": "G₂",
+        "num": "1",
+        "den": "s+3"
+      },
+      {
+        "id": "q",
+        "kind": "sum",
+        "x": 570,
+        "y": 100,
+        "label": "加算点",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "y",
+        "kind": "output",
+        "x": 730,
+        "y": 100,
+        "label": "Y",
+        "num": "1",
+        "den": "1"
+      }
+    ],
+    "edges": [
+      {
+        "id": "0",
+        "from": "u",
+        "to": "p",
+        "sign": 1
+      },
+      {
+        "id": "1",
+        "from": "p",
+        "to": "g1",
+        "sign": 1
+      },
+      {
+        "id": "2",
+        "from": "p",
+        "to": "g2",
+        "sign": 1
+      },
+      {
+        "id": "3",
+        "from": "g1",
+        "to": "q",
+        "sign": 1
+      },
+      {
+        "id": "4",
+        "from": "g2",
+        "to": "q",
+        "sign": -1
+      },
+      {
+        "id": "5",
+        "from": "q",
+        "to": "y",
+        "sign": 1
+      }
+    ]
+  },
+  "numerator": "2",
+  "denominator": "s^2+4*s+3"
+}

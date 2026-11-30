@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "diagram": {
+    "nodes": [
+      {
+        "id": "u",
+        "kind": "input",
+        "x": 40,
+        "y": 100,
+        "label": "U",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "s1",
+        "kind": "sum",
+        "x": 170,
+        "y": 100,
+        "label": "E₁",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "g1",
+        "kind": "block",
+        "x": 280,
+        "y": 100,
+        "label": "G₁",
+        "num": "1",
+        "den": "s+1"
+      },
+      {
+        "id": "s2",
+        "kind": "sum",
+        "x": 440,
+        "y": 100,
+        "label": "E₂",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "g2",
+        "kind": "block",
+        "x": 560,
+        "y": 100,
+        "label": "G₂",
+        "num": "1",
+        "den": "s+2"
+      },
+      {
+        "id": "x",
+        "kind": "branch",
+        "x": 710,
+        "y": 100,
+        "label": "X",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "g3",
+        "kind": "block",
+        "x": 820,
+        "y": 100,
+        "label": "G₃",
+        "num": "2",
+        "den": "1"
+      },
+      {
+        "id": "p",
+        "kind": "branch",
+        "x": 980,
+        "y": 100,
+        "label": "Y",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "y",
+        "kind": "output",
+        "x": 1090,
+        "y": 100,
+        "label": "Y",
+        "num": "1",
+        "den": "1"
+      },
+      {
+        "id": "h1",
+        "kind": "block",
+        "x": 280,
+        "y": 300,
+        "label": "H₁",
+        "num": "1",
+        "den": "1",
+        "reversed": true
+      },
+      {
+        "id": "h2",
+        "kind": "block",
+        "x": 560,
+        "y": 480,
+        "label": "H₂",
+        "num": "1",
+        "den": "1",
+        "reversed": true
+      }
+    ],
+    "edges": [
+      {
+        "id": "0",
+        "from": "u",
+        "to": "s1",
+        "sign": 1
+      },
+      {
+        "id": "1",
+        "from": "s1",
+        "to": "g1",
+        "sign": 1
+      },
+      {
+        "id": "2",
+        "from": "g1",
+        "to": "s2",
+        "sign": 1
+      },
+      {
+        "id": "3",
+        "from": "s2",
+        "to": "g2",
+        "sign": 1
+      },
+      {
+        "id": "4",
+        "from": "g2",
+        "to": "x",
+        "sign": 1
+      },
+      {
+        "id": "5",
+        "from": "x",
+        "to": "g3",
+        "sign": 1
+      },
+      {
+        "id": "6",
+        "from": "g3",
+        "to": "p",
+        "sign": 1
+      },
+      {
+        "id": "7",
+        "from": "p",
+        "to": "y",
+        "sign": 1
+      },
+      {
+        "id": "8",
+        "from": "x",
+        "to": "h1",
+        "sign": 1
+      },
+      {
+        "id": "9",
+        "from": "h1",
+        "to": "s1",
+        "sign": -1
+      },
+      {
+        "id": "10",
+        "from": "p",
+        "to": "h2",
+        "sign": 1
+      },
+      {
+        "id": "11",
+        "from": "h2",
+        "to": "s2",
+        "sign": -1
+      }
+    ]
+  },
+  "numerator": "2",
+  "denominator": "s^2+5*s+5"
+}
